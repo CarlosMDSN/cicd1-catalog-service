@@ -7,6 +7,7 @@ import ie.atu.cicd1.catalog.repository.ProductRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import ie.atu.cicd1.catalog.dto.CreateProductRequest;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -42,6 +43,26 @@ public List<Product> getAllProducts() {
     }
     public List<Product> getByMinPrice(BigDecimal minPrice) {
         return productRepository.findByMinPrice(minPrice);
+    }
+
+    public Product createProduct(CreateProductRequest request) {
+
+        Category category = categoryRepository.findById(request.categoryId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Category not found"
+                ));
+
+        Product product = new Product();
+        product.setName(request.name());
+        product.setPrice(request.price());
+        product.setCategory(category);
+
+        return productRepository.save(product);
+    }
+
+    public List<Product> getByCategoryName(String name) {
+        return productRepository.findByCategoryName(name);
     }
 }
 

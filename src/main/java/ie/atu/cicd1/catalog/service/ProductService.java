@@ -40,10 +40,8 @@ public List<Product> getAllProducts() {
                         "Product not found"
                 ));
     }
-public List<Product> getByMinPrice(BigDecimal minPrice) {
-    return productRepository.findByMinPrice(minPrice);
-}
+    public List<Product> getByMinPrice(BigDecimal minPrice) {
+        return productRepository.findByMinPrice(minPrice);
     }
-
-
+}
 
